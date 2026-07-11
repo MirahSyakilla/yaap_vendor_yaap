@@ -23,5 +23,6 @@ aconfig_value_set {
         "aconfig-values-bp4a-android.security-all",
         "aconfig-values-bp4a-android.media.tv.flags-all",
         "aconfig-values-bp4a-com.android.graphics.hwui.flags-all",
+        "aconfig-values-bp4a-com.android.bluetooth.flags-all",
     ],
 }
