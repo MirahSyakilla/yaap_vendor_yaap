@@ -231,7 +231,8 @@ endif
 ifeq (true,$(filter true, $(TARGET_NEEDS_DTBOIMAGE) $(BOARD_KERNEL_SEPARATED_DTBO)))
     TARGET_KERNEL_DTBO_PREFIX ?=
     TARGET_KERNEL_DTBO ?= dtbo.img
-    BOARD_PREBUILT_DTBOIMAGE ?= $(TARGET_OUT_INTERMEDIATES)/DTBO_OBJ/arch/$(KERNEL_ARCH)/boot/$(TARGET_KERNEL_DTBO_PREFIX)$(TARGET_KERNEL_DTBO)
+    # Android 16 fsgen expects this as a top-relative path even when OUT_DIR is absolute.
+    BOARD_PREBUILT_DTBOIMAGE ?= $(patsubst $(BUILD_TOP)/%,%,$(TARGET_OUT_INTERMEDIATES))/DTBO_OBJ/arch/$(KERNEL_ARCH)/boot/$(TARGET_KERNEL_DTBO_PREFIX)$(TARGET_KERNEL_DTBO)
 endif
 
 # Set the default dtb target

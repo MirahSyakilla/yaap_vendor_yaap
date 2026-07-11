@@ -611,6 +611,7 @@ $(DTBO_OUT):
 	mkdir -p $(DTBO_OUT)
 
 ifeq ($(BOARD_USES_QCOM_MERGE_DTBS_SCRIPT),true)
+# Keep the DTBO target top-relative so Kati still sees it within the writable out tree.
 $(BOARD_PREBUILT_DTBOIMAGE): $(INSTALLED_DTBIMAGE_TARGET)
 else
 $(BOARD_PREBUILT_DTBOIMAGE): $(DTBO_OUT)
