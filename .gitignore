@@ -1,3 +1,4 @@
 signing/keys/*
 !signing/keys/BUILD
+/signing/avb/*.pem
 /apps/
